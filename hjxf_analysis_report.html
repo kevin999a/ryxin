@@ -1,0 +1,1254 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>信访投诉数据分析报告</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'Microsoft YaHei', Arial, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 20px;
+                min-height: 100vh;
+            }
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                background-color: white;
+                padding: 40px;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            }
+            h1 {
+                color: #333;
+                text-align: center;
+                margin-bottom: 10px;
+                font-size: 32px;
+            }
+            .subtitle {
+                text-align: center;
+                color: #666;
+                margin-bottom: 40px;
+                font-size: 16px;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                margin: 30px 0;
+            }
+            .stat-card {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 30px;
+                border-radius: 12px;
+                text-align: center;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                transition: transform 0.3s ease;
+            }
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
+            .stat-card h3 {
+                margin: 0 0 15px 0;
+                font-size: 16px;
+                opacity: 0.9;
+            }
+            .stat-card p {
+                margin: 0;
+                font-size: 36px;
+                font-weight: bold;
+            }
+            h2 {
+                color: #333;
+                margin-top: 50px;
+                margin-bottom: 20px;
+                font-size: 24px;
+                border-left: 4px solid #667eea;
+                padding-left: 15px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                background-color: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            th, td {
+                border: 1px solid #e0e0e0;
+                padding: 15px;
+                text-align: left;
+            }
+            th {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                font-weight: 600;
+            }
+            tr:nth-child(even) {
+                background-color: #f8f9fa;
+            }
+            tr:hover {
+                background-color: #e9ecef;
+            }
+            .chart-container {
+                margin: 40px 0;
+                text-align: center;
+            }
+            .chart-container img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            }
+            .chart-container h3 {
+                color: #555;
+                margin-bottom: 20px;
+                font-size: 18px;
+            }
+            .data-preview {
+                overflow-x: auto;
+            }
+            .section {
+                background-color: #f8f9fa;
+                padding: 25px;
+                border-radius: 10px;
+                margin: 20px 0;
+            }
+            .section-title {
+                color: #667eea;
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>信访投诉数据分析报告</h1>
+            <p class="subtitle">基于 hjxf_2026 表的数据分析 | 生成时间: 2026-03-17 09:15:15</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>总投诉数量</h3>
+                    <p>1000</p>
+                </div>
+                <div class="stat-card">
+                    <h3>涉及城市数量</h3>
+                    <p>17</p>
+                </div>
+                <div class="stat-card">
+                    <h3>一级分类数量</h3>
+                    <p>3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>处理单位数量</h3>
+                    <p>179</p>
+                </div>
+            </div>
+            
+            <h2>数据概览</h2>
+            <div class="section">
+                <div class="section-title">基本信息</div>
+                <p><strong>数据时间范围:</strong> 2025-03-01 至 2025-03-31</p>
+                <p><strong>数据字段:</strong> order_number, processing_time, primary_type, second_type, three_type, four_type, five_type, problem_info, processing_unit, processing_tatus, data_source, switchtime, pk_id, date, month</p>
+            </div>
+            
+            <h2>统计图表</h2>
+            
+            <div class="chart-container">
+                <h3>各城市信访投诉数量分布</h3>
+                <img src="city_complaints.png" alt="城市投诉分布">
+            </div>
+            
+            <div class="chart-container">
+                <h3>一级分类投诉占比</h3>
+                <img src="primary_type_pie.png" alt="一级分类饼图">
+            </div>
+            
+            <div class="chart-container">
+                <h3>二级分类投诉数量</h3>
+                <img src="second_type_bar.png" alt="二级分类柱状图">
+            </div>
+            
+            <div class="chart-container">
+                <h3>各处理单位处理数量</h3>
+                <img src="processing_unit_bar.png" alt="处理单位柱状图">
+            </div>
+            
+            <div class="chart-container">
+                <h3>时间趋势分析</h3>
+                <img src="time_trend.png" alt="时间趋势">
+            </div>
+            
+            <div class="chart-container">
+                <h3>问题描述高频词汇TOP20</h3>
+                <img src="keywords_bar.png" alt="关键词统计">
+            </div>
+            
+            <div class="chart-container">
+                <h3>城市与一级分类交叉分析</h3>
+                <img src="city_type_heatmap.png" alt="交叉分析热力图">
+            </div>
+            
+            <h2>详细统计</h2>
+            
+            <div class="section">
+                <div class="section-title">按城市统计</div>
+                <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>data_source</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>青岛市</th>
+      <td>224</td>
+    </tr>
+    <tr>
+      <th>枣庄市</th>
+      <td>98</td>
+    </tr>
+    <tr>
+      <th>济南市</th>
+      <td>96</td>
+    </tr>
+    <tr>
+      <th>聊城市</th>
+      <td>85</td>
+    </tr>
+    <tr>
+      <th>临沂市</th>
+      <td>66</td>
+    </tr>
+    <tr>
+      <th>济宁市</th>
+      <td>63</td>
+    </tr>
+    <tr>
+      <th>烟台市</th>
+      <td>56</td>
+    </tr>
+    <tr>
+      <th>菏泽市</th>
+      <td>56</td>
+    </tr>
+    <tr>
+      <th>淄博市</th>
+      <td>48</td>
+    </tr>
+    <tr>
+      <th>泰安市</th>
+      <td>41</td>
+    </tr>
+    <tr>
+      <th>东营市</th>
+      <td>37</td>
+    </tr>
+    <tr>
+      <th>德州市</th>
+      <td>37</td>
+    </tr>
+    <tr>
+      <th>潍坊市</th>
+      <td>33</td>
+    </tr>
+    <tr>
+      <th>威海市</th>
+      <td>27</td>
+    </tr>
+    <tr>
+      <th>滨州市</th>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>日照市</th>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>省级</th>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">按一级分类统计</div>
+                <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>primary_type</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>城乡建设</th>
+      <td>629</td>
+    </tr>
+    <tr>
+      <th>城市综合</th>
+      <td>306</td>
+    </tr>
+    <tr>
+      <th>社会事业</th>
+      <td>65</td>
+    </tr>
+  </tbody>
+</table>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">按处理单位统计</div>
+                <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+    </tr>
+    <tr>
+      <th>processing_unit</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>市中区政府</th>
+      <td>66</td>
+    </tr>
+    <tr>
+      <th>西海岸新区管委</th>
+      <td>47</td>
+    </tr>
+    <tr>
+      <th>城阳区政府</th>
+      <td>41</td>
+    </tr>
+    <tr>
+      <th>即墨区政府</th>
+      <td>32</td>
+    </tr>
+    <tr>
+      <th>滕州市政府</th>
+      <td>24</td>
+    </tr>
+    <tr>
+      <th>市北区政府</th>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>兰山区热线办理</th>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>东昌府区热线办理</th>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>黄渤海新区管委热线办理</th>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>张店区热线</th>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>李沧区政府</th>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>天桥区政府</th>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>天衢新区</th>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>东营区政府热线机构</th>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>莘县热线办理</th>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>槐荫区政府</th>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>临清市热线办理</th>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>历下区政府</th>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>济南高新区管委会</th>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>任城区</th>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>历城区政府</th>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>胶州市政府</th>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>薛城区政府</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>市南区政府</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>芝罘区政府热线办理</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>泰山区政府</th>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>东阿县热线办理</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>茌平区热线办理</th>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>环翠区政府</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>河口区政府热线机构</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>莱西市政府</th>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>高区管委</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>德城区</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>广饶县政府热线机构</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>济阳区政府</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>岱岳区政府</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>崂山区政府</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>东港区人民政府</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>莱山区政府热线办理</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>兰陵县热线办理</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>河东区热线办</th>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>高新区热线办理</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>平度市政府</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>龙口市政府热线办理</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>周村区热线</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>水务集团</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>市公安局</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>经区管委</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>奎文区政府</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>肥城市政府</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>郯城县热线办理</th>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>巨野县热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>牡丹区热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>曹县热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>罗庄区热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>高新开发区</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>枣庄高新区</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>邹城市</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>淄川区热线</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>滨城区为民办</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>金乡县</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>山亭区政府</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>寒亭区政府</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>高新区</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>乐陵市</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>鲁西新区热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>阳谷县热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>冠县热线办理</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>商河县政府</th>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>费县热线办</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>嘉祥县</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>梁山县</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>鱼台县</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>莱州市政府热线办理</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>济南轨道交通集团有限公司</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>沂河新区热线办理</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>泗水县</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>临沭县热线办理</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>东营经济技术开发区管委会热线机构</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>市城管局热线办理</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>临淄区热线</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>利津县政府热线机构</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>青岛市公安局民生警务办公室</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>市地铁工程建设指挥部办公室</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>安丘市政府</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>招远市政府热线办理</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>台儿庄区政府</th>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>烟台车务段热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>青岛市蓝谷管理局</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>寿光市政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>能源集团</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>东平县政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>泰安高新区管委</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>定陶区热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>兖州区</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>莱阳市政府热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>邹平市为民服务中心</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>青岛西海岸发展（集团）有限公司</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>宁阳县政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>市住房城乡建设局热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>高青县热线</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>高新区热线</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>禹城市</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>新泰市政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>昌乐县政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>平邑县热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>市公安局热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>高唐县热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>太白湖新区</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>烟台市住建局热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>阳信县县长信箱</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>宁津县</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>崂山区区长公开电话办公室</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>蓬莱区政府热线办理</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>坊子区政府</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>莒县人民政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市北区区长公开电话</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>昌润集团热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>无棣县为民服务中心</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>潍城区政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>临港区管委</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>国网济南供电公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>章丘区政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>经济开发区</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市住房城建管理局</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>岚山区人民政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>济宁市</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>桓台县热线</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>诸城市政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>蒙阴县热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>青州市政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>淄博经济开发区热线</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市税务局</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>庆云县</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>江北水城旅游度假区热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>汶上县</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>东营港经济开发区管委会热线机构</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>博兴县为民服务中心</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>青岛市</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>济宁经济技术开发区</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>油田信访办公室</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>微山县</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>齐河县</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>郓城县热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>平阴县政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>滨州经济开发区为民服务中心</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市住房城乡建设局</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>公安局</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市城市管理局热线</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市城管局（市综合执法局）</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>财金公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>高新区管委</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>西海岸新区公众投诉受理处置指挥中心</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>海阳市政府热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>福山区政府热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>交通场站</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>青岛城市发展集团有限公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市交通运输局</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>陵城区</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>沂南县热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>莱西市市长公开电话办公室</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>平原县</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市水务局（市泉水保护办）</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市城市建设发展集团有限公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>单县热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>博山区热线</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市水利局热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>栖霞市政府热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>新城热力热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>蓝天投资发展集团热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>临朐县政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>发改委</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>万华化学热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>市财政局热线</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>中国联通青岛市分公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>山东高速临沂发展有限公司</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>鄄城县热线办理</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>长清区政府</th>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>莱芜区政府</th>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">数据预览（前10条）</div>
+                <div class="data-preview">
+                    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>order_number</th>
+      <th>processing_time</th>
+      <th>primary_type</th>
+      <th>second_type</th>
+      <th>three_type</th>
+      <th>four_type</th>
+      <th>five_type</th>
+      <th>problem_info</th>
+      <th>processing_unit</th>
+      <th>processing_tatus</th>
+      <th>data_source</th>
+      <th>switchtime</th>
+      <th>pk_id</th>
+      <th>date</th>
+      <th>month</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>250310202135252612</td>
+      <td>2025-03-10 20:21:35</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>诉求人来电反映：兰山区济南路与文峰山路交会处爱琴海小区，1、2025年2月26日，该小区12号楼2单元电梯故障，物业给予维修后于2025年2月27日再次故障，至今未维修，且物业告知需使用维修基金，市民表示物业不作为，要求查处物业。2、2016年起至今，该小区门卫随意允许外来车辆进入，要求整改。3、2016年起至今，存在电动车入户上楼，要求查处物业。请予以处理，谢谢。</td>
+      <td>兰山区热线办理</td>
+      <td>您反映的情况已由兰山区柳青街道办事处受理，安排秀水社区工作人员刘逢春专项办理。1.经落实，电梯已过质保期需要用维修基金维修，业委会已授权物业负责完善启用维修基金等相关资料，也随时督促物业查看工作进展。电梯钢丝绳的更换费用应由该栋楼的业主从专项维修资金账户中支付。物业费主要用于电梯的运行保养费，而电梯的重要部件如钢丝绳的更换则属于大修范围，需要使用专项维修资金来进行支付。根据《物业管理条例》，专项维修资金属于业主所有，用于物业的共有部分或共有设备的维修和更新，不得挪作他用。因此，电梯钢丝绳的更换不应由物业费或业主的物业费支付，而应由业主使用专项维修资金来承担此费用。2.经查询物业门岗登记表，外来车辆进入都有记录，不存在保安随意放行现象。3.电动车上楼的情况物业群里经常发提醒，电梯里也有张贴的禁止电动车上楼的标语。现在小区里都有安装的电动车棚，居民的安全意识也比以前高很多，很少有人把电动车推上楼了。已电话联系诉求人一一解释，感谢您继续监督和提供宝贵意见。</td>
+      <td>临沂市</td>
+      <td>2025-04-03 05:04:39</td>
+      <td>1</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250331231540290702</td>
+      <td>2025-03-31 23:15:40</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>孙女士反映：即墨区古城d4区文昌居3号楼电梯内未加装梯控，电动车能随意上楼充电，问询物业工作人员，表示梯控安装由政府相关人员负责，物业不负责，要求相关部门告知加装梯控由何部门负责安装，并要求加装梯控，请责任部门落实处理并答复。（要求住建部门回复拒绝物业回复）</td>
+      <td>即墨区政府</td>
+      <td>经我区潮海街道落实，\n一、响应情况：接到12345平台转派工单后，5月23日上午8：30古城社区工作人员潘帆用17669610699与来话人取得联系并沟通落实诉求内容，告知诉求将尽快办理，办理完毕后会予以反馈。 二、诉求内容及推进情况：1.孙女士表示古城d4区文昌居3号楼电梯内未加装梯控，电动车能随意上楼充电。经古城社区工作人员现场查看情况属实。2.4月1日社区已联系物业公司，物业公司已在全力进行电动车上楼制止，目前小区已决定增设室外电动车充电棚，车棚已安装完毕。 三、反馈评价情况：古城社区工作人员潘帆于2025年5月23日9:20用17669610699回复来话人，来话人表示对承办单位服务过程和办理结果满意。 四、联系方式：承办科室：古城社区，承办人：李敏，联系电话：87553280。</td>
+      <td>青岛市</td>
+      <td>2025-06-11 18:35:31</td>
+      <td>2</td>
+      <td>2025-03-31</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310203902529709</td>
+      <td>2025-03-10 20:39:45</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>来电人是泰山区新华城南郡22号楼二单元的业主，反映西电梯的运行噪音太大，扰民严重，希望部门调查处理，协调更换静音电梯。</td>
+      <td>泰山区政府</td>
+      <td>【不符合法律法规类超出受理职责范围】【涉法涉诉类，行政调解类，不在政府协调范围内。】泰山区市场监督管理局:接到工单后，部门工作人员对新华城南郡电梯进行检查。物业公司出具电梯年检报告、维保记录、电梯使用标志。来电人反映电梯噪音为电梯运行声音，已要求电梯维保单位对电梯部件进行检修并为相关部件增加了润滑油，该电梯制造时间为2016年3与16日，根据《电梯更换标准规范》尚未达到报废年限，且已通过检测机构正常年检，目前该正处于正常运行状态。来电人要求更换静音电梯诉求不符合相关规定为不合理诉求。并拒绝市场监管部门调解。依据《市场监督管理投诉举报处理暂行办法》第二十一条之规定，终止调解。致电来电人，告知调解结果，来电人知悉。（附短信告知、终调书、电梯检测报告、维保记录、使用标志）&amp;lt;br /&amp;gt;</td>
+      <td>泰安市</td>
+      <td>2025-04-08 13:36:00</td>
+      <td>3</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310204914532109</td>
+      <td>2025-03-10 20:47:34</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>来电人反映泰山区金域缇香8号楼东侧电梯，现故障无法使用，已有一周时间，居民生活不便，希望部门调查处理，协调尽快维修。</td>
+      <td>泰山区政府</td>
+      <td>经了解，来电人反映的金域缇香8号楼东侧电梯故障问题，特种设备检测院3月14日已出具检测报告，需更换钢丝6根（后附现场图片），3月17日物业公司将维修方案报我中心，申请使用维修资金，待审核通过之后，相关业主进行投票、公示合格后，予以维修，物业公司正在积极办理维修事项，尽快维修完成。经我中心2025年3月17日与来电人电话沟通，来电人表示理解，部门电话6268008。&amp;lt;br /&amp;gt;</td>
+      <td>泰安市</td>
+      <td>2025-04-08 13:35:43</td>
+      <td>4</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310205045738112</td>
+      <td>2025-03-10 20:50:45</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>诉求人来电反映：临沭县沭新东街与冠山路交会处山水桂华苑小区，2025年3月6日左右至今，该小区1号楼3单元电梯损坏，与物业反映未果，影响使用，要求尽快维修，请予以处理，谢谢。</td>
+      <td>临沭县热线办理</td>
+      <td>您好！您反映的工单已由临沭县市场监管局安排专人进行专项办理。接到该投诉后，我局工作人员已于3月17日下午联系维保公司，经维保公司检查该楼电梯由于泡水导致故障，现在物业正在协商资金进行维修。如有疑问或建议请直接拨打0539-5255530（办公电话）继续咨询，同时感谢您对于临沭县市场监管局工作的支持和理解。</td>
+      <td>临沂市</td>
+      <td>2025-04-03 16:01:29</td>
+      <td>5</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310211435727213</td>
+      <td>2025-03-10 21:14:35</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>秦女士来电反映：德州市德城区新华街道德成名郡8号楼1单元，现本单元电梯经常出现故障，物业一直给予维修，但未给予更换电梯零件，且未给予告知电梯故障原因，望主管部门调查核实，要求给予彻底解决电梯故障问题，并给予出示电梯维修完好的证明，请处理并回复来电人。（市民表示不需要物业回复，要求相关部门回复，要求回复18905441743）秦女士来电咨询办理结果。</td>
+      <td>德城区</td>
+      <td>经查询，工单250309192219796313，工单状态已转办处理中。</td>
+      <td>德州市</td>
+      <td>2025-03-10 21:13:48</td>
+      <td>6</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310205445217204</td>
+      <td>2025-03-10 20:58:21</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>来电人反映：高新区五美佳墅小区，15号楼（仅一个单元）北侧电梯突然下降多次，南侧电梯无法关闭，反馈至物业不予处理，要求尽快维修。</td>
+      <td>枣庄高新区</td>
+      <td>您好，您的诉求已收悉。现答复如下：接到您反映的问题后，高新区行政审批局高度重视，经执法人员现场检查，五美佳墅15号楼北梯故障原因是因地坎碰到了电梯厅门上的门球，门锁安全联动断开，电梯行驶的时候速度快急停的时候会有坠感，不是电梯往下掉落。维保公司于3月10日检查调整完毕，试运行后，电梯恢复正常运行。如需进一步咨询，请拨打0632-8682365。感谢您对“枣解决·枣满意”平台的关注和信任！祝您生活愉快！</td>
+      <td>枣庄市</td>
+      <td>2025-03-11 17:42:21</td>
+      <td>7</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310205506383716</td>
+      <td>2025-03-10 20:57:37</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>张先生再次来电反映（之前工单250309080535144016）：张先生为郓城县郓州办事处御水苑小区5号楼业主，该楼1单元电梯损坏多日，影响群众正常生活，向物业反映维修未果，希望政府帮助协调尽快维修。</td>
+      <td>None</td>
+      <td>经查询，工单250309080535144016，已转办处理中，热线会尽快督促。</td>
+      <td>菏泽市</td>
+      <td>2025-03-10 21:00:55</td>
+      <td>8</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310210629535409</td>
+      <td>2025-03-10 21:08:41</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>（微信）来信人反映问题如下：我是高新区世纪康城小区的业主，多次反映3号楼二单元的电梯内有烟味久久不散。希望部门予以及时采取措施解决。</td>
+      <td>泰安高新区管委</td>
+      <td>None</td>
+      <td>泰安市</td>
+      <td>2025-05-23 23:56:40</td>
+      <td>9</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+    <tr>
+      <td>250310210913489016</td>
+      <td>2025-03-10 21:09:13</td>
+      <td>城乡建设</td>
+      <td>住房与房地产</td>
+      <td>物业管理</td>
+      <td>物业服务</td>
+      <td>电梯管理</td>
+      <td>诉求人反映：查询之前保密问题的办理结果。</td>
+      <td>None</td>
+      <td>经查询，工单250304143305863816，已转办处理中。</td>
+      <td>菏泽市</td>
+      <td>2025-03-10 21:34:55</td>
+      <td>10</td>
+      <td>2025-03-10</td>
+      <td>2025-03</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </div>
+        </div>
+    </body>
+    </html>
+    
